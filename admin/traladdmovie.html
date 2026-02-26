@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add New Movie | FilmAura</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .genre-tag.selected {
+      background-color: #198754 !important;
+    }
+    .genre-tag {
+      margin: 2px;
+    }
+    .actor-tag {
+      background: #000000;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin: 3px;
+      display: inline-block;
+    }
+    .actor-tag span {
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    .suggestion-list {
+      background-color: white;
+      border: 1px solid #ced4da;
+      border-radius: 5px;
+      max-height: 150px;
+      overflow-y: auto;
+      position: absolute;
+      z-index: 1000;
+      width: 100%;
+    }
+    .suggestion-list li {
+      padding: 8px;
+      cursor: pointer;
+    }
+    .suggestion-list li:hover {
+      background-color: #f8f9fa;
+    }
+    .preview-card img {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body class="bg-dark text-white">
+  <div class="container py-5">
+    <div class="bg-secondary rounded p-4 mb-4">
+      <h1 class="mb-2">🎬 Add New Movie</h1>
+      <p class="text-light">Fill in the movie details and upload media.</p>
+    </div>
+
+    <?php if (!empty($message)): ?>
+      <div class="alert alert-<?php echo $messageType === 'success' ? 'success' : 'danger'; ?>">
+        <?php echo $message; ?>
+      </div>
+    <?php endif; ?>
+
+    <div class="row">
+      <div class="col-md-8">
+        <form method="POST" enctype="multipart/form-data" id="movieForm">
+          <div class="mb-3">
+            <label for="title" class="form-label">Movie Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Select Genres</label>
+            <input type="text" class="form-control mb-2" id="genreSearch" placeholder="Search genres...">
+            <div id="genreButtons" class="d-flex flex-wrap">
+              <?php
+              $genres = ["Action", "Adventure", "Comedy", "Drama", "Horror", "Romance", "Sci-Fi", "Thriller", "Animation", "Documentary", "Fantasy", "Mystery", "Crime", "Psychological Thriller"];
+              foreach ($genres as $genre) {
+                  echo '<button type="button" class="btn btn-outline-warning genre-tag" data-genre="' . $genre . '">' . $genre . '</button>';
+              }
+              ?>
+            </div>
+            <input type="hidden" name="genresHidden" id="genresHidden">
+          </div>
+
+          <div class="mb-3 position-relative">
+            <label for="actorInput" class="form-label">Actors</label>
+            <input type="text" id="actorInput" class="form-control" placeholder="Type actor name...">
+            <ul id="actorSuggestions" class="suggestion-list list-group mt-1"></ul>
+            <input type="hidden" name="actors" id="selectedActors">
+            <div id="actorTags" class="mt-2"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="director" class="form-label">Director</label>
+            <input type="text" class="form-control" id="director" name="director">
+          </div>
+
+          <div class="mb-3">
+            <label for="writer" class="form-label">Writer</label>
+            <input type="text" class="form-control" id="writer" name="writer">
+          </div>
+
+          <div class="mb-3">
+            <label for="year" class="form-label">Release Year</label>
+            <input type="number" class="form-control" id="year" name="year" min="1900" max="2030">
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="poster" class="form-label">Upload Poster</label>
+            <input class="form-control" type="file" id="poster" name="poster" accept="image/*">
+          </div>
+
+          <div class="mb-3">
+            <label for="trailer" class="form-label">Trailer (YouTube URL or Embed)</label>
+            <input type="text" class="form-control" id="trailer" name="trailer">
+          </div>
+
+          <button type="submit" class="btn btn-warning">Submit Movie</button>
+        </form>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="col-md-4">
+        <div class="bg-secondary rounded p-3">
+          <h4 class="text-warning">Live Preview</h4>
+          <div class="preview-card my-3">
+            <div id="posterPreview" class="bg-dark d-flex align-items-center justify-content-center" style="height: 250px;">
+              <span>🎞️ Poster Preview</span>
+            </div>
+            <div class="mt-2">
+              <h5 id="titlePreview">Movie Title</h5>
+              <div id="genresPreview" class="d-flex flex-wrap"></div>
+            </div>
+          </div>
+
+          <div class="trailer-preview my-3" id="trailerPreview">
+            <p class="text-muted">🎥 Trailer preview will appear here</p>
+          </div>
+
+          <div class="description-preview">
+            <h6 class="text-warning">Description</h6>
+            <p id="descriptionPreview" class="text-light">Movie description will appear here...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Place your existing JavaScript logic below -->
+  <script>
+    // Your existing JS (with minor adjustments for class names) goes here
+  </script>
+</body>
+</html>

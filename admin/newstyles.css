@@ -1,0 +1,31 @@
+
+:root{
+    --body-color:#2D2D2D;
+    --dark-color:#1A1A1A;
+    --text-color:#FFF4E6;
+    --text-color2:#FFEAD8;
+    --text-color4:#DCDCDC;
+    --text-muted:#6A6A6A;
+    --main-color:#F99417;
+    --hover-color:#DC7C12;
+    --cards-color:#F48C06;
+    --cards-color2:#FFEAD2;
+    --cards-color3:#505050;
+    --elements-color:#6A040F;
+}
+/* font */
+.tinos-bold-italic {
+  font-family: "Tinos", serif;
+  font-weight: 700;
+  font-style: italic;
+}
+.kumar-one-regular {
+  font-family: "Kumar One", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.body{background-color: var(--body-color);color: var(--text-color);}
+.room{background-color: var(--cards-color3);
+color: var(--text-color);}
+table tbody{background-color: var(--cards-color);
+color: var(--text-color);}
